@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臺南市原住民族暨平埔青年政策白皮書</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Warm Amber and Teal -->
+    <!-- Application Structure Plan: 採用單頁滾動式「互動白皮書」結構。頂部有固定導航欄，可快速跳轉至各個核心區塊。整體流程設計為：1. 願景英雄區（介紹核心目標）。2. 法律背景與計畫重點（說明《平埔原住民族群身分法》的啟示，並使用甜甜圈圖視覺化計畫重點）。3. 核心組織建構（並排卡片介紹「原青會」與「西拉雅青年陣線」）。4. 青年培力倡議（網格卡片佈局，展示工作坊、聯盟、提案等）。5. 關鍵利益關係人（使用 HTML/Tailwind 製作的簡易流程圖）。6. 推動時程藍圖（垂直時間軸）。此結構將文字提案轉化為動態、易於理解的網頁，有助於向市府及公眾進行倡議。 -->
+    <!-- Visualization & Content Choices: 
+        1. 報告資訊：計畫三大重點（組織、培力、倡議）。目標：告知。視覺化：甜甜圈圖（Chart.js Canvas）。互動：懸停顯示工具提示。理由：將抽象的計畫重點轉為易懂的數據比例。庫：Chart.js。
+        2. 報告資訊：核心行動項目（工作坊、聯盟、提案、大專倡議）。目標：組織/告知。視覺化：HTML/Tailwind 網格卡片。互動：懸停效果。理由：以現代 UI 方式清晰呈現多元的行動方案。庫：HTML/Tailwind。
+        3. 報告資訊：利益關係人（市府、青年組織、大專院校、部落）。目標：組織。視覺化：HTML/Tailwind 簡易流程圖。互動：無（靜態展示）。理由：清楚呈現協作架構，無需 SVG。庫：HTML/Tailwind。
+        4. 報告資訊：推動階段（短中長期）。目標：展示變革。視覺化：HTML/Tailwind 垂直時間軸。互動：無（靜態展示）。理由：使計畫的執行步驟具體化、可視化。庫：HTML/Tailwind。
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #0d9488;
+            border: 2px solid #fdfbf6;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'base-100': '#fdfbf6',
+                        'base-content': '#402e1a',
+                        'primary': '#0d9488',
+                        'primary-content': '#f0fdfa',
+                        'secondary': '#f59e0b',
+                        'secondary-content': '#402e1a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-base-100 text-base-content antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 w-full bg-base-100/80 backdrop-blur-md shadow-sm">
+        <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-primary">
+                臺南市原青政策
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#vision" class="text-base-content hover:text-primary transition duration-300">計畫願景</a>
+                <a href="#orgs" class="text-base-content hover:text-primary transition duration-300">核心組織</a>
+                <a href="#initiatives" class="text-base-content hover:text-primary transition duration-300">培力倡議</a>
+                <a href="#roadmap" class="text-base-content hover:text-primary transition duration-300">推動藍圖</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-base-content text-2xl">
+                ☰
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-base-100 shadow-lg">
+            <a href="#vision" class="block py-3 px-5 text-base-content hover:bg-secondary/20">計畫願景</a>
+            <a href="#orgs" class="block py-3 px-5 text-base-content hover:bg-secondary/20">核心組織</a>
+            <a href="#initiatives" class="block py-3 px-5 text-base-content hover:bg-secondary/20">培力倡議</a>
+            <a href="#roadmap" class="block py-3 px-5 text-base-content hover:bg-secondary/20">推動藍圖</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Section 1: Hero / Vision -->
+        <section id="vision" class="min-h-[calc(100vh-64px)] w-full flex items-center justify-center bg-secondary/10 py-20 px-4">
+            <div class="text-center max-w-4xl mx-auto">
+                <span class="text-base font-semibold text-primary uppercase tracking-wider">Tainan Indigenous Youth Policy</span>
+                <h1 class="mt-4 text-4xl md:text-6xl font-bold text-base-content leading-tight">
+                    臺南市原住民族暨平埔青年
+                    <span class="text-primary">政策白皮書</span>
+                </h1>
+                <p class="mt-8 text-lg md:text-xl text-base-content/80 max-w-3xl mx-auto">
+                    本計畫旨在回應《平埔原住民族群身分法》三讀通過，展現臺南市推動族群平權的決心。我們將透過建立專責青年組織、推動青年培力、並倡議大專院校資源，為所有在臺南的原住民族及平埔族群青年，打造一個共融、傳承、充滿機會的未來。
+                </p>
+                <div class="mt-12">
+                    <a href="#context" class="inline-block bg-primary text-primary-content px-8 py-3 rounded-full text-lg font-semibold shadow-lg hover:bg-primary/90 transition duration-300 transform hover:-translate-y-1">
+                        了解計畫詳情
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Context & Focus -->
+        <section id="context" class="py-24 px-4 bg-base-100">
+            <div class="container mx-auto">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-left">
+                        <span class="text-secondary font-semibold">計畫背景</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-base-content mt-2">回應時代，落實平權</h2>
+                        <p class="mt-6 text-base-content/80 text-lg">
+                            立法院近日三讀通過《平埔原住民族群身分法》，為族群正義邁出了歷史性的一步。臺南市作為西拉雅族的重要發源地，應率先響應，將法律的進展轉化為具體的市政行動。本計畫以此為契機，建立青年參與機制，確保平埔族群青年的聲音被聽見，權益被保障。
+                        </p>
+                        <p class="mt-4 text-base-content/80 text-lg">
+                            此計畫不僅是為了西拉雅族青年，更是為了所有在臺南生活的原住民族青年。我們將透過系統性的培力與倡議，推動族群間的理解與合作，展現臺南作為文化首都的包容性與領導力。
+                        </p>
+                    </div>
+                    <div class="w-full">
+                        <p class="text-center text-lg font-semibold text-base-content mb-4">計畫三大核心支柱</p>
+                        <div class="chart-container">
+                            <canvas id="focusChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-base-content/70 mt-4">
+                            本計畫將資源平均投入於組織建立、青年培力與權益倡議，三者相輔相成，共同推動政策目標。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Core Organizations -->
+        <section id="orgs" class="py-24 px-4 bg-secondary/10">
+            <div class="container mx-auto text-center">
+                <span class="text-primary font-semibold">組織建構</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-base-content mt-2">建立青年參與的正式管道</h2>
+                <p class="mt-6 text-lg text-base-content/80 max-w-3xl mx-auto">
+                    為確保青年聲音能實質參與市政決策，我們提議成立兩個核心組織，分別關注不同層面，並相互協作，擴大影響力。
+                </p>
+                <div class="grid md:grid-cols-2 gap-8 mt-12 max-w-5xl mx-auto">
+                    <!-- Card 1 -->
+                    <div class="bg-base-100 p-8 rounded-xl shadow-lg text-left transform transition duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <span class="text-5xl">🏛️</span>
+                        <h3 class="text-2xl font-bold text-base-content mt-4">原住民族青年委員會</h3>
+                        <p class="mt-4 text-base-content/80">
+                            作為市府層級的任務編組，廣納臺南市內各原住民族（含平埔族群）青年代表。此委員會將作為原青與市府各局處的常設溝通平台，針對教育、就業、文化、福利等議題，提出政策建言並監督執行。
+                        </p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-base-100 p-8 rounded-xl shadow-lg text-left transform transition duration-300 hover:shadow-2xl hover:-translate-y-2">
+                        <span class="text-5xl">🌿</span>
+                        <h3 class="text-2xl font-bold text-base-content mt-4">西拉雅族青年陣線</h3>
+                        <p class="mt-4 text-base-content/80">
+                            鑑於《平埔原住民族群身分法》的通過，應成立專責的「西拉雅族青年陣線」。此陣線將致力於推動西拉雅文化復振、語言傳承、以及身分認同的深化，並作為青年培力的前線基地，連結部落與學術資源。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Initiatives -->
+        <section id="initiatives" class="py-24 px-4 bg-base-100">
+            <div class="container mx-auto text-center">
+                <span class="text-secondary font-semibold">關鍵行動</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-base-content mt-2">青年培力與權益倡議</h2>
+                <p class="mt-6 text-lg text-base-content/80 max-w-3xl mx-auto">
+                    組織建立是基礎，而實質的培力與倡議行動則是讓青年成長茁壯的養分。我們規劃了四大行動方案：
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                    <!-- Initiative 1 -->
+                    <div class="bg-base-100 border border-primary/20 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                        <span class="text-4xl">💡</span>
+                        <h4 class="text-xl font-bold mt-4">原民青年提案</h4>
+                        <p class="mt-2 text-base-content/80">
+                            設立「原青夢想
+                        計畫」基金，鼓勵青年針對文化、產業、教育等議題提出創新方案，市府提供業師輔導與初期啟動資金。
+                        </p>
+                    </div>
+                    <!-- Initiative 2 -->
+                    <div class="bg-base-100 border border-primary/20 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                        <span class="text-4xl">🤝</span>
+                        <h4 class="text-xl font-bold mt-4">原青聯盟建立</h4>
+                        <p class="mt-2 text-base-content/80">
+                            串聯臺南各大專院校原資中心、原青社團及在地組織，建立跨校、跨族群的「臺南原青聯盟」，共享資源、聯合舉辦活動。
+                        </p>
+                    </div>
+                    <!-- Initiative 3 -->
+                    <div class="bg-base-100 border border-primary/20 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                        <span class="text-4xl">🏡</span>
+                        <h4 class="text-xl font-bold mt-4">返鄉培力工作坊</h4>
+                        <p class="mt-2 text-base-content/80">
+                            定期舉辦「返鄉培力營」，邀請業師教授地方創生、部落調查、口述歷史、數位行銷等技能，鼓勵青年回流，連結土地。
+                        </p>
+                    </div>
+                    <!-- Initiative 4 -->
+                    <div class="bg-base-100 border border-primary/20 p-6 rounded-lg shadow-md hover:shadow-xl transition duration-300">
+                        <span class="text-4xl">🎓</span>
+                        <h4 class="text-xl font-bold mt-4">大專院校倡議</h4>
+                        <p class="mt-2 text-base-content/80">
+                            積極倡議各大專院校，將非設籍臺南之平埔族群學生，比照原住民族學生，納入資源輔導體系，落實教育平權。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Stakeholders (HTML Diagram) -->
+        <section id="stakeholders" class="py-24 px-4 bg-secondary/10">
+            <div class="container mx-auto text-center">
+                <span class="text-primary font-semibold">協作架構</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-base-content mt-2">關鍵利益關係人</h2>
+                <p class="mt-6 text-lg text-base-content/80 max-w-3xl mx-auto">
+                    本計畫的成功仰賴多元夥伴的通力合作。以下是我們規劃的協作架構，以市府為後盾，青年組織為樞紐，連結各方資源。
+                </p>
+                <div class="mt-12 flex flex-col items-center space-y-4">
+                    <!-- Box 1 -->
+                    <div class="bg-primary text-primary-content p-4 rounded-lg shadow-lg w-72">
+                        <h4 class="font-bold text-lg">臺南市政府 (資源支持)</h4>
+                    </div>
+                    <!-- Arrow -->
+                    <div class="text-4xl text-primary font-light">↓</div>
+                    <!-- Box 2 (Container) -->
+                    <div class="bg-base-100 p-6 rounded-xl shadow-lg border border-primary w-full max-w-lg">
+                        <h4 class="font-bold text-lg text-primary">青年參與樞紐</h4>
+                        <div class="flex flex-col md:flex-row justify-around mt-4 space-y-4 md:space-y-0 md:space-x-4">
+                            <div class="bg-primary/10 p-3 rounded-md border border-primary/50">原住民族青年委員會</div>
+                            <div class="bg-primary/10 p-3 rounded-md border border-primary/50">西拉雅族青年陣線</div>
+                        </div>
+                    </div>
+                    <!-- Arrows -->
+                    <div class="w-full max-w-lg flex justify-around text-3xl text-primary font-light px-10">
+                        <span>↙</span>
+                        <span>↓</span>
+                        <span>↘</span>
+                    </div>
+                    <!-- Box 3, 4, 5 -->
+                    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                        <div class="bg-secondary/20 p-4 rounded-lg shadow-md">
+                            <h5 class="font-bold text-base-content">大專院校 (教育平權)</h5>
+                        </div>
+                        <div class="bg-secondary/20 p-4 rounded-lg shadow-md">
+                            <h5 class="font-bold text-base-content">在地部落/社區 (文化傳承)</h5>
+                        </div>
+                        <div class="bg-secondary/20 p-4 rounded-lg shadow-md">
+                            <h5 class="font-bold text-base-content">原民青年學子 (培力主體)</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Roadmap -->
+        <section id="roadmap" class="py-24 px-4 bg-base-100">
+            <div class="container mx-auto">
+                <div class="text-center max-w-3xl mx-auto">
+                    <span class="text-secondary font-semibold">執行藍圖</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-base-content mt-2">分階段推動計畫</h2>
+                    <p class="mt-6 text-lg text-base-content/80">
+                        為確保計畫穩健落實，我們規劃了短、中、長期的推動時程，逐步深化，擴大影響力。
+                    </p>
+                </div>
+                <!-- Vertical Timeline -->
+                <div class="relative max-w-2xl mx-auto mt-16 pl-8">
+                    <div class="absolute left-4 top-0 bottom-0 w-1 bg-secondary/30 rounded"></div>
+                    <!-- Phase 1 -->
+                    <div class="relative mb-12 pl-8 timeline-item">
+                        <span class="text-sm font-semibold text-primary uppercase">第一階段 (短期)：籌備與法制</span>
+                        <h4 class="text-xl font-bold text-base-content mt-2">奠定基礎</h4>
+                        <ul class="list-disc list-inside mt-3 text-base-content/80 space-y-1">
+                            <li>研擬「原住民族青年委員會」設置要點。</li>
+                            <li>協助「西拉雅族青年陣線」完成組織章程。</li>
+                            <li>啟動大專院校倡議，建立溝通管道。</li>
+                            <li>盤點市府各局處現有原青相關資源。</li>
+                        </ul>
+                    </div>
+                    <!-- Phase 2 -->
+                    <div class="relative mb-12 pl-8 timeline-item">
+                        <span class="text-sm font-semibold text-primary uppercase">第二階段 (中期)：啟動與連結</span>
+                        <h4 class="text-xl font-bold text-base-content mt-2">擴大參與</h4>
+                        <ul class="list-disc list-inside mt-3 text-base-content/80 space-y-1">
+                            <li>委員會與陣線正式掛牌運作，召開第一次會議。</li>
+                            <li>舉辦首屆「返鄉培力工作坊」。</li>
+                            <li>發布「原青夢想計畫」徵件辦法。</li>
+                            <li>建立「臺南原青聯盟」聯繫平台。</li>
+                        </ul>
+                    </div>
+                    <!-- Phase 3 -->
+                    <div class="relative mb-12 pl-8 timeline-item">
+                        <span class="text-sm font-semibold text-primary uppercase">第三階段 (長期)：深化與永續</span>
+                        <h4 class="text-xl font-bold text-base-content mt-2">永續發展</h4>
+                        <ul class="list-disc list-inside mt-3 text-base-content/80 space-y-1">
+                            <li>原青提案計畫成果發表，推動商業媒合。</li>
+                            <li>原青聯盟自主運作，常態化舉辦活動。</li>
+                            <li>委員會建立政策監督白皮書，追蹤執行成效。</li>
+                            <li>擴展平埔族群學生在大專院校的資源。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 bg-base-content text-base-100/70">
+        <div class="container mx-auto text-center">
+            <p class="text-lg font-semibold">臺南市政府青年代表 提案</p>
+            <p class="mt-2 text-sm">共築包容、培力、傳承的未來</p>
+            <p class="mt-4 text-xs">© 2025 本政策白皮書互動網頁</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Smooth Scrolling for Desktop & Mobile Nav
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Chart.js Doughnut Chart
+            const ctx = document.getElementById('focusChart').getContext('2d');
+            if (ctx) {
+                const focusChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['組織建立 (40%)', '青年培力 (35%)', '權益倡議 (25%)'],
+                        datasets: [{
+                            label: '計畫重點分佈',
+                            data: [40, 35, 25],
+                            backgroundColor: [
+                                'rgba(13, 148, 136, 0.8)', // primary
+                                'rgba(245, 158, 11, 0.8)', // secondary
+                                'rgba(13, 148, 136, 0.5)'  // primary-light
+                            ],
+                            borderColor: [
+                                '#fdfbf6',
+                                '#fdfbf6',
+                                '#fdfbf6'
+                            ],
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '60%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    color: '#402e1a',
+                                    font: {
+                                        size: 14,
+                                        family: "'Noto Sans TC', sans-serif"
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                enabled: true,
+                                titleFont: {
+                                    family: "'Noto Sans TC', sans-serif"
+                                },
+                                bodyFont: {
+                                    family: "'Noto Sans TC', sans-serif"
+                                },
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.label || '';
+                                        if (label) {
+                                            label = label.split('(')[0];
+                                        }
+                                        if (context.parsed !== null) {
+                                            label += ': ' + context.parsed + '%';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
